@@ -11,14 +11,14 @@ summary: 'Le système de stockage SGF6212 intègre 12 disques SSD. Les données 
 
 
 [role="lead"]
-Le système de stockage SGF6212 intègre 12 disques SSD. Pour un SGF6212 fonctionnant comme nœud de stockage, les données sur les disques sont protégées par un schéma RAID qui permet à l'appliance de se remettre de toute panne disque sans avoir à copier les données depuis un autre nœud. Pour un SGF6212 fonctionnant comme nœud passerelle, une panne disque entraîne une réduction de la capacité du cache.
+Le système de stockage SGF6212 contient 12 disques SSD. Pour un SGF6212 fonctionnant comme nœud de stockage, les données des disques sont protégées par un système RAID qui permet au système de stockage de se remettre de toute panne disque unique sans avoir à copier les données depuis un autre nœud. Pour un SGF6212 fonctionnant comme nœud de passerelle, une panne disque unique entraîne une réduction de la capacité du cache.
 
-Si le SGF6212 fonctionne comme nœud de stockage, la panne disque d'un second disque avant que la panne disque initiale n'ait été corrigée peut nécessiter la copie de données depuis d'autres nœuds afin de rétablir la redondance. Ce rétablissement de la redondance peut prendre plus de temps, voire être impossible, si des règles ILM à copie unique sont ou ont été utilisées, ou si la redondance des données a été affectée par des pannes sur d'autres nœuds. Par conséquent, en cas de panne disque d'un des disques du SGF6212, vous devez le remplacer dès que possible pour garantir la redondance.
+Si le SGF6212 fonctionne comme nœud de stockage, la panne disque d’un second disque avant que la première panne disque n’ait été corrigée peut nécessiter la copie de données depuis d’autres nœuds pour rétablir la redondance. Ce rétablissement de la redondance peut prendre plus de temps, voire être impossible, si des règles ILM à copie unique sont utilisées ou ont été utilisées par le passé, ou si la redondance des données a été affectée par des défaillances sur d’autres nœuds. Par conséquent, si l’un des disques du SGF6212 tombe en panne, vous devez le remplacer dès que possible pour garantir la redondance.
 
-Si le SGF6212 fonctionne comme nœud de passerelle, chaque panne disque dans un SGF6212 entraîne une réduction supplémentaire de la capacité du cache. De plus, toutes les données mises en cache sur le disque en panne ne seront plus mises en cache. D'autres pannes disque peuvent entraîner une défaillance du système d'exploitation, il est donc impératif de remplacer un disque en panne dès que possible afin de garantir la disponibilité.
+Si le SGF6212 fonctionne comme nœud de passerelle, chaque panne disque entraîne une réduction supplémentaire de la capacité du cache. De plus, les données mises en cache sur le disque défaillant ne seront plus mises en cache. D'autres pannes de disque peuvent provoquer une défaillance du système d'exploitation ; vous devez donc remplacer tout disque défaillant dès que possible afin de garantir la disponibilité.
 
 
-CAUTION: Si trois disques ou plus tombent en panne, le nœud risque de ne plus pouvoir exécuter StorageGRID. Il quittera alors la grille, redémarrera et lancera le StorageGRID Appliance Installer afin de faciliter le diagnostic et la réparation du problème de stockage.
+CAUTION: Si trois disques ou plus tombent en panne, le nœud risque de ne plus pouvoir exécuter StorageGRID. Le nœud quittera alors la grille, redémarrera et lancera StorageGRID Appliance Installer afin de faciliter le diagnostic et la réparation du problème de stockage.
 
 .Avant de commencer
 * Vous avez link:locating-sg6200-in-data-center.html["l'appareil se trouve physiquement"].
@@ -39,94 +39,6 @@ Les douze disques se trouvent aux emplacements suivants dans le châssis (avant 
 +
 image::../media/sgf6212_front_with_ssds.png[Emplacements des disques]
 
-+
-|===
-| Position | Lecteur 
-
-
- a| 
-1
- a| 
-HDD00
-
-
-
- a| 
-2
- a| 
-HDD01
-
-
-
- a| 
-3
- a| 
-HDD02
-
-
-
- a| 
-4
- a| 
-HDD03
-
-
-
- a| 
-5
- a| 
-HDD04
-
-
-
- a| 
-6
- a| 
-HDD05
-
-
-
- a| 
-7
- a| 
-HDD06
-
-
-
- a| 
-8
- a| 
-HDD07
-
-
-
- a| 
-9
- a| 
-HDD08
-
-
-
- a| 
-10
- a| 
-HDD09
-
-
-
- a| 
-11
- a| 
-HDD10
-
-
-
- a| 
-12
- a| 
-HDD11
-
-|===
 +
 Vous pouvez également utiliser le Gestionnaire de grille pour surveiller l'état des disques SSD. Sélectionnez *Nœuds*. Puis sélectionnez  `*Storage Node*` > *Matériel*. Si un disque est en panne, le champ Mode RAID de stockage contient un message indiquant quel disque est en panne.
 
